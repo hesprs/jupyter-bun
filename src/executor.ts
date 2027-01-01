@@ -2,19 +2,21 @@
  * Code executor: Bun.Transpiler + oxc-parser REPL transform + vm.runInThisContext.
  *
  * Pipeline:
+ *
  * 1. Bun.Transpiler strips TypeScript types → JS
- * 2. oxc-parser parses JS → ESTree AST with source positions
+ * 2. Oxc-parser parses JS → ESTree AST with source positions
  * 3. AST transform: let/const→var (hoist+assign), import→await import(), class→var+expression
- * 4. vm.runInThisContext in global scope — var persists + re-declares + timeout safety net
+ * 4. Vm.runInThisContext in global scope — var persists + re-declares + timeout safety net
  */
 
 import process from 'node:process';
 import vm from 'node:vm';
 import { parseSync } from 'oxc-parser';
 
-/** Execute code in global scope with import() support.
+/**
+ * Execute code in global scope with import() support.
  *
- * breakOnSigint is a no-op in current Bun but will enable reactive sync interrupt when implemented.
+ * BreakOnSigint is a no-op in current Bun but will enable reactive sync interrupt when implemented.
  */
 function runCode(code: string): unknown {
 	return vm.runInThisContext(code, {
@@ -23,14 +25,7 @@ function runCode(code: string): unknown {
 	}) as unknown;
 }
 
-declare global {
-	var $result: unknown;
-}
-
-export type StreamOutput = {
-	stream: 'stdout' | 'stderr';
-	text: string;
-};
+export type StreamOutput = { stream: 'stdout' | 'stderr'; text: string };
 
 export type DisplayData = {
 	data: Record<string, string>;
@@ -52,12 +47,7 @@ export type ExecutionResult = {
 	success: boolean;
 };
 
-type AnyNode = {
-	end: number;
-	start: number;
-	type: string;
-	[key: string]: unknown;
-};
+type AnyNode = { end: number; start: number; type: string; [key: string]: unknown };
 
 function formatValue(v: unknown): string {
 	if (v === null) return 'null';

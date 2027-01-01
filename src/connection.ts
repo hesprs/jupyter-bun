@@ -1,8 +1,8 @@
 /**
  * Bun TCP Connection wrapper.
  *
- * Bridges Bun's event-driven TCP socket API to the async reader pattern
- * used by the ZMTP code (adapted from Deno's jupyter_kernel.js).
+ * Bridges Bun's event-driven TCP socket API to the async reader pattern used by the ZMTP code
+ * (adapted from Deno's jupyter_kernel.js).
  */
 
 import type { Socket } from 'bun';
@@ -14,11 +14,7 @@ export type Connection = {
 	write: (data: Uint8Array) => Promise<void>;
 };
 
-type Waiter = {
-	needed: number;
-	reject: (err: Error) => void;
-	resolve: (data: Uint8Array) => void;
-};
+type Waiter = { needed: number; reject: (err: Error) => void; resolve: (data: Uint8Array) => void };
 
 class ConnectionImpl implements Connection {
 	private readonly chunks: Array<Uint8Array> = [];

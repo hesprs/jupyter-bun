@@ -1,16 +1,16 @@
 /**
- * Integration test: connects to the kernel as a ZMTP client (DEALER + SUB),
- * exercises kernel_info, execute (TS, imports, let re-declaration, await),
- * complete, and is_complete.
+ * Integration test: connects to the kernel as a ZMTP client (DEALER + SUB), exercises kernel_info,
+ * execute (TS, imports, let re-declaration, await), complete, and is_complete.
  */
 
+import { connect } from '@/connection';
+import { decodeMsg, ENC, makeEncoder } from '@/protocol';
+import { recvMultipart, sendFrames, zmtpHandshake } from '@/zmtp';
 import { beforeAll, expect, test } from 'bun:test';
 import { writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import type { Connection } from '@/connection';
 import type { JupyterHeader } from '@/protocol';
-import { connect } from '@/connection';
-import { decodeMsg, makeEncoder, ENC } from '@/protocol';
-import { recvMultipart, sendFrames, zmtpHandshake } from '@/zmtp';
 
 const KEY = 'test-key-12345';
 const IP = '127.0.0.1';
@@ -28,7 +28,7 @@ const connInfo = {
 	transport: 'tcp',
 };
 
-const connFile = '/tmp/bun-jupyter-test-conn.json';
+const connFile = `${tmpdir()}/bun-jupyter-test-conn.json`;
 writeFileSync(connFile, JSON.stringify(connInfo));
 
 const SESSION = crypto.randomUUID();

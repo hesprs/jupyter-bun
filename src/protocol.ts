@@ -1,8 +1,8 @@
 /**
  * Jupyter wire protocol: HMAC-SHA256 signing, message encode/decode.
  *
- * Ported from Deno's cli/js/jupyter_kernel.js — pure JS using
- * crypto.subtle. No native dependencies.
+ * Ported from Deno's cli/js/jupyter_kernel.js — pure JS using crypto.subtle. No native
+ * dependencies.
  */
 
 const ENC = new TextEncoder();
