@@ -91,3 +91,7 @@ Bare expression results are displayed as plaintext:
 'hello'         // → execute_result: { 'text/plain': 'hello' }
 { a: 1, b: 2 }  // → execute_result: { 'text/plain': '{ a: 1, b: 2 }' }
 ```
+
+## License
+
+Copyright ©️ 2026-2027 Hēsperus | [MIT License](https://mit-license.org/)
