@@ -2,14 +2,12 @@
 /**
  * Bun-jupyter-ts-kernel — TypeScript Jupyter kernel powered by Bun.
  *
- * Usage:
- *   bun src/index.ts <connection-file>   Run kernel
- *   bun src/index.ts install             Install kernelspec
+ * Usage: bun src/index.ts <connection-file> Run kernel bun src/index.ts install Install kernelspec
  */
 
+import startKernel from '@/kernel';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import startKernel from '@/kernel';
 
 const args = process.argv.slice(2);
 
@@ -31,8 +29,8 @@ if (args[0] === 'install') {
 }
 
 if (!args[0]) {
-	console.error('Usage: bun src/index.ts <connection-file>');
-	console.error('       bun src/index.ts install');
+	console.error('Usage: bun jupyter-bun <connection-file>');
+	console.error('       bun jupyter-bun install');
 	process.exit(1);
 }
 

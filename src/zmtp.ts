@@ -1,8 +1,8 @@
 /**
  * ZMTP 3.0 framing + NULL handshake.
  *
- * Ported from Deno's cli/js/jupyter_kernel.js. Uses the Connection
- * abstraction from connection.ts instead of Deno's raw TCP.
+ * Ported from Deno's cli/js/jupyter_kernel.js. Uses the Connection abstraction from connection.ts
+ * instead of Deno's raw TCP.
  */
 
 import type { Connection } from '@/connection';
@@ -11,8 +11,9 @@ const ENC = new TextEncoder();
 
 /**
  * Make a ZMTP short or long frame.
- * - more: whether more frames follow
- * - isCommand: whether this is a ZMTP command frame
+ *
+ * - More: whether more frames follow
+ * - IsCommand: whether this is a ZMTP command frame
  */
 function makeFrame(data: Uint8Array, more: boolean, isCommand = false): Uint8Array {
 	const flag =
@@ -32,9 +33,8 @@ function makeFrame(data: Uint8Array, more: boolean, isCommand = false): Uint8Arr
 }
 
 /**
- * Coalesce all ZMTP frames into a single buffer and write.
- * libzmq peers send each message as one TCP write; emitting many
- * small writes interacts badly with Nagle/delayed-ACK.
+ * Coalesce all ZMTP frames into a single buffer and write. libzmq peers send each message as one
+ * TCP write; emitting many small writes interacts badly with Nagle/delayed-ACK.
  */
 export async function sendFrames(conn: Connection, frames: Array<Uint8Array>): Promise<void> {
 	const encoded = frames.map((frame, i) => makeFrame(frame, i < frames.length - 1));
@@ -48,9 +48,7 @@ export async function sendFrames(conn: Connection, frames: Array<Uint8Array>): P
 	await conn.write(buf);
 }
 
-/**
- * Read a multipart ZMTP message (all frames until hasMore is false).
- */
+/** Read a multipart ZMTP message (all frames until hasMore is false). */
 export async function recvMultipart(conn: Connection): Promise<Array<Uint8Array>> {
 	const frames: Array<Uint8Array> = [];
 	while (true) {
@@ -62,8 +60,8 @@ export async function recvMultipart(conn: Connection): Promise<Array<Uint8Array>
 }
 
 /**
- * 64-octet ZMTP greeting: signature (0xff, 8 zero pad, 0x7f), version 3.0,
- * 20-octet mechanism ("NULL"), as-server flag, 31 filler octets.
+ * 64-octet ZMTP greeting: signature (0xff, 8 zero pad, 0x7f), version 3.0, 20-octet mechanism
+ * ("NULL"), as-server flag, 31 filler octets.
  */
 function makeGreeting(): Uint8Array {
 	const buf = new Uint8Array(64);
@@ -76,9 +74,7 @@ function makeGreeting(): Uint8Array {
 	return buf;
 }
 
-/**
- * ZMTP READY command with Socket-Type metadata.
- */
+/** ZMTP READY command with Socket-Type metadata. */
 function makeReadyCommand(socketType: string): Uint8Array {
 	const sockBytes = ENC.encode(socketType);
 	const nameBytes = ENC.encode('READY');
@@ -100,9 +96,7 @@ function makeReadyCommand(socketType: string): Uint8Array {
 	return makeFrame(body, false, true);
 }
 
-/**
- * Exchange greeting + READY commands with the peer (NULL security).
- */
+/** Exchange greeting + READY commands with the peer (NULL security). */
 export async function zmtpHandshake(conn: Connection, socketType: string): Promise<void> {
 	await conn.write(makeGreeting());
 	// Read peer's 64-octet greeting

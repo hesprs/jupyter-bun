@@ -1,14 +1,13 @@
 /**
  * ZMTP socket servers: ROUTER, PUB, REP.
  *
- * Adapted from Deno's jupyter_kernel.js. Each server type accepts TCP
- * connections, performs the ZMTP handshake, and provides the appropriate
- * messaging semantics.
+ * Adapted from Deno's jupyter_kernel.js. Each server type accepts TCP connections, performs the
+ * ZMTP handshake, and provides the appropriate messaging semantics.
  */
 
-import type { Connection } from '@/connection';
 import { listen } from '@/connection';
 import { recvMultipart, sendFrames, zmtpHandshake } from '@/zmtp';
+import type { Connection } from '@/connection';
 
 function makeQueue<T>() {
 	const items: Array<T> = [];
@@ -31,9 +30,7 @@ function makeQueue<T>() {
 	};
 }
 
-/**
- * REP socket (heartbeat): echo back every received message.
- */
+/** REP socket (heartbeat): echo back every received message. */
 export function startHeartbeat(ip: string, port: number): void {
 	listen(ip, port, (conn) => {
 		void (async () => {
@@ -52,15 +49,11 @@ export function startHeartbeat(ip: string, port: number): void {
 	});
 }
 
-type Peer = {
-	conn: Connection;
-	id: Uint8Array;
-	key: string;
-};
+type Peer = { conn: Connection; id: Uint8Array; key: string };
 
 /**
- * ROUTER socket: per-connection peer tracking with incoming queue.
- * recv() returns { peerId, frames }. send(peerId, frames) routes to peer.
+ * ROUTER socket: per-connection peer tracking with incoming queue. recv() returns { peerId, frames
+ * }. send(peerId, frames) routes to peer.
  */
 export class RouterSocket {
 	private readonly incoming = makeQueue<{ frames: Array<Uint8Array>; peerId: Uint8Array }>();
@@ -124,9 +117,7 @@ export class RouterSocket {
 	}
 }
 
-/**
- * PUB socket: broadcast to all connected subscribers.
- */
+/** PUB socket: broadcast to all connected subscribers. */
 export class PubSocket {
 	private readonly conns = new Set<Connection>();
 

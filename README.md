@@ -4,9 +4,7 @@ Modern TypeScript/JavaScript Jupyter kernel powered by Bun.
 
 ## Origin
 
-The ZMTP transport and Jupyter protocol layer are ported from Deno's
-[`cli/js/jupyter_kernel.js`](https://github.com/denoland/deno/blob/main/cli/js/jupyter_kernel.js)
-(introduced in [PR #34083](https://github.com/denoland/deno/pull/34083), Jun 2026).
+The ZMTP transport and Jupyter protocol layer are ported from Deno's [`cli/js/jupyter_kernel.js`](https://github.com/denoland/deno/blob/main/cli/js/jupyter_kernel.js) (introduced in [PR #34083](https://github.com/denoland/deno/pull/34083), Jun 2026).
 
 Ported from Deno commit [`c39f1798`](https://github.com/denoland/deno/commit/c39f1798db2a2ba097ff38d5942d208fe602bc28) (Jul 22, 2026).
 
@@ -93,3 +91,7 @@ Bare expression results are displayed as plaintext:
 'hello'         // → execute_result: { 'text/plain': 'hello' }
 { a: 1, b: 2 }  // → execute_result: { 'text/plain': '{ a: 1, b: 2 }' }
 ```
+
+## License
+
+Copyright ©️ 2026-2027 Hēsperus | [MIT License](https://mit-license.org/)

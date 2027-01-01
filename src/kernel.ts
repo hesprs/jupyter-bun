@@ -1,16 +1,16 @@
 /**
  * Main Jupyter kernel: channel loops and message dispatch.
  *
- * Ported from Deno's jupyter_kernel.js, adapted for Bun.
- * Runs all five Jupyter channels over ZMTP/TCP.
+ * Ported from Deno's jupyter_kernel.js, adapted for Bun. Runs all five Jupyter channels over
+ * ZMTP/TCP.
  */
 
+import { complete, Executor, inspect, mimeBundle } from '@/executor';
+import { decodeMsg, hmacVerify, makeEncoder } from '@/protocol';
+import { PubSocket, RouterSocket, startHeartbeat } from '@/sockets';
 import { readFileSync } from 'node:fs';
 import type { DisplayData, StreamOutput } from '@/executor';
 import type { JupyterHeader } from '@/protocol';
-import { Executor, complete, inspect, mimeBundle } from '@/executor';
-import { decodeMsg, makeEncoder, hmacVerify } from '@/protocol';
-import { PubSocket, RouterSocket, startHeartbeat } from '@/sockets';
 
 type ConnectionInfo = {
 	control_port: number;
@@ -29,15 +29,9 @@ type ExecuteRequestContent = {
 	store_history?: boolean;
 };
 
-type CompleteRequestContent = {
-	code?: string;
-	cursor_pos?: number;
-};
+type CompleteRequestContent = { code?: string; cursor_pos?: number };
 
-type InspectRequestContent = {
-	code?: string;
-	cursor_pos?: number;
-};
+type InspectRequestContent = { code?: string; cursor_pos?: number };
 
 function checkIsComplete(code: string): { indent: string; status: string } {
 	const stack: Array<string> = [];

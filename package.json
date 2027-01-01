@@ -33,20 +33,16 @@
 		"provenance": true
 	},
 	"scripts": {
-		"compile": "bun --bun tsdown",
-		"fix": "oxlint --silent --fix && oxfmt",
-		"check": "oxlint && oxfmt --check"
+		"compile": "bun build src/index.ts --target=bun -e oxc-parser --minify --outfile=dist/index.js",
+		"fix": "bun lint --fix && bun fmt",
+		"check": "bun check -i && bun lint && bun fmt --check",
+		"tests": "bun test --parallel"
 	},
 	"dependencies": {
-		"oxc-parser": "^0.153.0"
+		"oxc-parser": "^0.165.1"
 	},
 	"devDependencies": {
-		"@types/bun": "^1.4.3",
-		"oxfmt": "^0.72.0",
-		"oxlint": "^1.87.0",
-		"oxlint-tsgolint": "^7.0.2004",
-		"tsdown": "^0.23.1",
-		"typescript": "^7.0.2"
+		"@types/bun": "^1.5.0"
 	},
-	"packageManager": "bun@1.4.2"
+	"packageManager": "bun@1.5.0"
 }
