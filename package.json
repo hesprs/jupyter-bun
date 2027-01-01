@@ -35,7 +35,8 @@
 	"scripts": {
 		"compile": "bun build src/index.ts --target=bun -e oxc-parser --minify --outfile=dist/index.js",
 		"fix": "bun lint --fix && bun fmt",
-		"check": "bun check -i && bun lint && bun fmt --check"
+		"check": "bun check -i && bun lint && bun fmt --check",
+		"tests": "bun test --parallel"
 	},
 	"dependencies": {
 		"oxc-parser": "^0.165.1"
